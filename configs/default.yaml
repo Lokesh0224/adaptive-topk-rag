@@ -1,0 +1,14 @@
+seed: 42
+n_questions: 500
+data:
+  hf_name: hotpotqa/hotpot_qa
+  hf_config: distractor
+  hf_split: validation
+  subset_path: data/processed/subset.json
+retriever:
+  type: bm25
+generator:
+  model: google/flan-t5-base
+  max_input_tokens: 512
+  max_new_tokens: 32
+baseline_ks: [1, 2, 3, 4, 5, 8]
