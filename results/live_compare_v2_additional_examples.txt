@@ -1,0 +1,124 @@
+Question> When was the 1974 aluminum cent proposed?
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: When was the 1974 aluminum cent proposed?
+Router decision: v2 score-based selection -> k=1
+Top-3 retrieval scores: 34.112132, 9.879623, 8.971563
+Weak-evidence flag: False (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      1
+docs starting in window  3                                      1
+prompt tokens            512                                    343
+median retrieval ms      25.343                                 19.795
+median routing ms        0.004                                  0.673
+median generation ms     3507.136                               3602.774
+median total ms          3565.962                               3639.796
+total min..max ms        3496.130..4077.751                     3356.771..3788.131
+answer                   1973                                   1973
+answers match
+Difference: within noise. Observed median gap: 73.8 ms (2.1%; proposed slower); tokens saved 33.0%.
+Proposed retrieved document titles:
+  1. 1974 aluminum cent
+
+Question> How many 1974 aluminum cents were struck?
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: How many 1974 aluminum cents were struck?
+Router decision: v2 score-based selection -> k=2
+Top-3 retrieval scores: 29.348037, 9.286767, 7.644178
+Weak-evidence flag: False (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      2
+docs starting in window  2                                      2
+prompt tokens            512                                    512
+median retrieval ms      16.765                                 13.799
+median routing ms        0.003                                  0.368
+median generation ms     3178.087                               3073.080
+median total ms          3208.801                               3096.501
+total min..max ms        2787.099..4501.591                     2871.247..3214.672
+answer                   1,571,167                              1,571,167
+answers match
+Difference: within noise. Observed median gap: 112.3 ms (3.5%; proposed faster); tokens saved 0.0%.
+Proposed retrieved document titles:
+  1. 1974 aluminum cent
+  2. Wandering Stars
+
+Question> Who won the Sammy Baugh Trophy in the 1977 Stanford Cardinals football team?
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: Who won the Sammy Baugh Trophy in the 1977 Stanford Cardinals football team?
+Router decision: v2 score-based selection -> k=4
+Top-3 retrieval scores: 60.437653, 34.971520, 32.374247
+Weak-evidence flag: False (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      4
+docs starting in window  5                                      4
+prompt tokens            512                                    493
+median retrieval ms      19.304                                 19.777
+median routing ms        0.003                                  0.747
+median generation ms     3692.509                               2756.562
+median total ms          3731.615                               2788.450
+total min..max ms        2678.970..3936.343                     2539.087..3517.620
+answer                   Guy Benjamin                           Guy Benjamin
+answers match
+Difference: within noise. Observed median gap: 943.2 ms (25.3%; proposed faster); tokens saved 3.7%.
+Proposed retrieved document titles:
+  1. 1977 Stanford Cardinals football team
+  2. 1981 Stanford Cardinals football team
+  3. 1980 Stanford Cardinals football team
+  4. Christian McCaffrey
+
+Question> Did the Nova Scotia Voyageurs win the 1976 Calder Cup?
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: Did the Nova Scotia Voyageurs win the 1976 Calder Cup?
+Router decision: v2 score-based selection -> k=2
+Top-3 retrieval scores: 55.662834, 47.666598, 24.766017
+Weak-evidence flag: False (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      2
+docs starting in window  3                                      2
+prompt tokens            512                                    434
+median retrieval ms      23.057                                 26.934
+median routing ms        0.002                                  1.123
+median generation ms     3814.040                               3249.245
+median total ms          3855.423                               3295.565
+total min..max ms        3359.700..4044.853                     3148.021..3769.611
+answer                   yes                                    yes
+answers match
+Difference: within noise. Observed median gap: 559.9 ms (14.5%; proposed faster); tokens saved 15.2%.
+Proposed retrieved document titles:
+  1. 1972 Calder Cup playoffs
+  2. 1976 Calder Cup playoffs
+
+Question> Which NHL team was the parent club of the team that won the 1976 Calder Cup?
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: Which NHL team was the parent club of the team that won the 1976 Calder Cup?
+Router decision: v2 score-based selection -> k=8
+Top-3 retrieval scores: 44.947988, 38.410720, 28.901289
+Weak-evidence flag: False (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      8
+docs starting in window  2                                      2
+prompt tokens            512                                    512
+median retrieval ms      24.632                                 20.804
+median routing ms        0.005                                  0.800
+median generation ms     2988.838                               2997.462
+median total ms          3052.703                               3039.568
+total min..max ms        2569.893..3802.003                     2674.014..3563.267
+answer                   Philadelphia Flyers                    Philadelphia Flyers
+answers match
+Router chose the same k as the baseline for this question, so no saving is expected; any small time difference is measurement noise.
+Observed median gap: 13.1 ms (0.4%; proposed faster); tokens saved 0.0%. No routing speedup claimed.
+Proposed retrieved document titles:
+  1. 1976 Calder Cup playoffs
+  2. 1995 Calder Cup playoffs
+  3. 1972 Calder Cup playoffs
+  4. 1988 Calder Cup playoffs
+  5. 1997 Calder Cup playoffs
+  6. 1991 Calder Cup playoffs
+  7. 1978 Calder Cup playoffs
+  8. 1979 Calder Cup playoffs
+
+Question> 

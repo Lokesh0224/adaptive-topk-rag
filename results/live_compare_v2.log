@@ -1,0 +1,110 @@
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+Corpus: 500 held-out questions; 4897 pooled paragraphs.
+Answers are only meaningful for topics covered by this corpus.
+Warming up both pipelines with fresh full-length generations...
+Ready: 3 interleaved repeats per system; no answer reuse. Total is wall time including bookkeeping; stage medians need not sum to it.
+Type q or two consecutive empty lines to exit; maximum 300 characters.
+
+Question> EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: Were Rosario Castellanos and Lucy Maud Montgomery both authors?
+Router decision: v2 score-based selection -> k=2
+Top-3 retrieval scores: 28.740890, 24.809726, 22.932766
+Weak-evidence flag: False (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      2
+docs starting in window  5                                      2
+prompt tokens            512                                    242
+median retrieval ms      6.705                                  6.319
+median routing ms        0.002                                  0.044
+median generation ms     500.664                                248.090
+median total ms          512.012                                255.478
+total min..max ms        504.928..700.175                       253.667..340.340
+answer                   yes                                    yes
+answers match
+Difference: proposed is 256.5 ms (50.1%) faster; tokens saved 52.7%. Gap exceeds observed spreads (descriptive check, not a significance test).
+Proposed retrieved document titles:
+  1. Lucy Maud Montgomery
+  2. Emily's Quest
+
+Question> EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: Who was the famous aviator that died in California while testing a jet aircraft?
+Router decision: v2 score-based selection -> k=8
+Top-3 retrieval scores: 28.188620, 26.657082, 22.757723
+Weak-evidence flag: False (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      8
+docs starting in window  4                                      4
+prompt tokens            512                                    512
+median retrieval ms      12.362                                 12.621
+median routing ms        0.003                                  0.082
+median generation ms     1130.126                               1152.979
+median total ms          1152.799                               1177.583
+total min..max ms        1137.681..1185.335                     1148.561..1230.076
+answer                   Richard Ira Bong                       Richard Ira Bong
+answers match
+Router chose the same k as the baseline for this question, so no saving is expected; any small time difference is measurement noise.
+Observed median gap: 24.8 ms (2.1%; proposed slower); tokens saved 0.0%. No routing speedup claimed.
+Proposed retrieved document titles:
+  1. Richard Bong
+  2. Samoan Clipper
+  3. Aviator call sign
+  4. Mark Serrurier
+  5. Zip fuel
+  6. John Hoskins (officer)
+  7. Air New Zealand fleet
+  8. Caproni Campini N.1
+
+Question> EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: Is there Wi-Fi on Mars?
+Router decision: v2 score-based selection -> k=2
+Top-3 retrieval scores: 10.609675, 9.011662, 8.923026
+Weak-evidence flag: True (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      2
+docs starting in window  3                                      2
+prompt tokens            512                                    358
+median retrieval ms      7.307                                  7.251
+median routing ms        0.004                                  0.072
+median generation ms     995.533                                703.961
+median total ms          1011.316                               713.529
+total min..max ms        999.884..1031.939                      695.532..726.960
+answer                   yes                                    yes
+answers match
+Difference: proposed is 297.8 ms (29.4%) faster; tokens saved 30.1%. Gap exceeds observed spreads (descriptive check, not a significance test).
+Proposed retrieved document titles:
+  1. Weissenberg number
+  2. Vastitas Borealis
+
+Question> EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result
+
+Question: What is the Wi-Fi password on Mars?
+Router decision: v2 score-based selection -> k=8
+Top-3 retrieval scores: 10.609675, 9.011662, 8.923026
+Weak-evidence flag: True (dev-calibrated warning; not proof of coverage/absence)
+                         baseline (fixed k=8)                   proposed (router)
+documents used           8                                      8
+docs starting in window  3                                      3
+prompt tokens            512                                    512
+median retrieval ms      7.767                                  7.198
+median routing ms        0.004                                  0.077
+median generation ms     986.194                                987.542
+median total ms          1001.787                               1002.888
+total min..max ms        990.563..1008.974                      996.581..1019.535
+answer                   No                                     No
+answers match
+Router chose the same k as the baseline for this question, so no saving is expected; any small time difference is measurement noise.
+Observed median gap: 1.1 ms (0.1%; proposed slower); tokens saved 0.0%. No routing speedup claimed.
+Proposed retrieved document titles:
+  1. Weissenberg number
+  2. Vastitas Borealis
+  3. Apple Watch
+  4. Voodoo Moon
+  5. Mongolian Amateur Radio Society
+  6. Krysten Ritter
+  7. Dorsa Argentea Formation
+  8. Hayden Panettiere
+
+Question> 

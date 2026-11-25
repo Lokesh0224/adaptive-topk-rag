@@ -1,0 +1,2 @@
+label,mean_k,f1,em,tokens,count_k1,count_k2,count_k3,count_k4,count_k5,count_k8,share_tokens_saved_vs_k8,random_fraction_k2
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,6.512,0.3594448179271709,0.28,447.652,0,118,1,4,5,372,0.1251294759594902,0.26556226565351565

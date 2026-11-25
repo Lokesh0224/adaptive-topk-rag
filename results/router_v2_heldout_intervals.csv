@@ -1,0 +1,13 @@
+label,reference,metric,difference,ci_low,ci_high,interpretation
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,fixed_k8,f1,-0.00400952380952381,-0.020400238095238096,0.01178119047619047,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,fixed_k8,em,-0.006,-0.022,0.008,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,fixed_k8,tokens_used,-64.026,-74.8061,-53.79595,lower
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,fixed_k4,f1,0.01988095238095238,-0.00201904761904762,0.041425476190476165,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,fixed_k4,em,0.006,-0.014,0.026,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,fixed_k4,tokens_used,-13.894,-24.7821,-3.4679500000000005,lower
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,v1,f1,0.0,0.0,0.0,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,v1,em,0.0,0.0,0.0,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,v1,tokens_used,-1.086,-2.73805,-0.034,lower
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,random_k2_k8,f1,0.009614241945907346,-0.004367047803127614,0.023364417920069783,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,random_k2_k8,em,0.006746988751368755,-0.006315260311245309,0.019527109533132032,no clear difference
+EXPLORATORY: the held-out set was inspected during earlier analyses; v1 remains the frozen headline result,random_k2_k8,tokens_used,3.728928277269006e-14,-10.298993389355239,9.785336978216181,no clear difference
