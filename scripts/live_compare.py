@@ -29,7 +29,9 @@ def measure(rag, question):
     start = time.perf_counter()
     result = rag.run(q)
     elapsed = (time.perf_counter() - start) * 1000
-    return {**result, "total_ms": elapsed, "gen_ms": result["latency_ms"], "id": q["id"]}
+    diagnostics = getattr(rag.policy, "last_diagnostics", {})
+    return {**result, "total_ms": elapsed, "gen_ms": result["latency_ms"], "id": q["id"],
+            **diagnostics}
 
 
 def compare(baseline, proposed, question, repeats):
@@ -66,7 +68,14 @@ def difference_message(baseline, proposed):
 def render(question, rows):
     a, b = rows["baseline"], rows["proposed"]
     route = "comparison-like -> k=2" if b[0]["k"] == 2 else "other -> k=8"
+    if b[0].get("router_version") == "v2":
+        route = f"v2 score-based selection -> k={b[0]['k']}"
     lines = [f"\nQuestion: {question}", f"Router decision: {route}"]
+    if b[0].get("router_version") == "v2":
+        from src.router_v2_utils import LABEL
+        lines.insert(0, LABEL)
+        lines.append("Top-3 retrieval scores: " + ", ".join(f"{s:.6f}" for s in b[0]["top3_scores"]))
+        lines.append(f"Weak-evidence flag: {b[0]['weak_evidence']} (dev-calibrated warning; not proof of coverage/absence)")
     def row(label, left, right):
         lines.append(f"{label:<24} {str(left):<38} {right}")
     row("", "baseline (fixed k=8)", "proposed (router)")
@@ -111,6 +120,7 @@ def print_examples(data, proposed):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--router", choices=["rule", "v2"], default="rule")
     parser.add_argument("--heldout-example", action="store_true", help="Print and freshly check rehearsal questions before prompting")
     args = parser.parse_args(argv)
     if args.repeats < 1:
@@ -125,9 +135,15 @@ def main(argv=None):
         with open(root / "data/processed/heldout.json") as f:
             data = json.load(f)
         ret = BM25Retriever(data)
+        policy = RuleRouter()
+        if args.router == "v2":
+            from src.live_router_v2 import load_live_policy
+            from src.router_v2_utils import LABEL
+            print(LABEL, flush=True)
+            policy = load_live_policy()
         gen = Generator(**config["generator"], threads=10, cache_path=None)
         baseline = AdaptiveRAG(ret, gen, FixedK(8))
-        proposed = AdaptiveRAG(ret, gen, RuleRouter())
+        proposed = AdaptiveRAG(ret, gen, policy)
         print(f"Corpus: {len(data)} held-out questions; {len(ret.docs)} pooled paragraphs.", flush=True)
         print("Answers are only meaningful for topics covered by this corpus.", flush=True)
         print("Warming up both pipelines with fresh full-length generations...", flush=True)
