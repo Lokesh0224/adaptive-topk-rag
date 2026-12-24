@@ -165,6 +165,128 @@ source of that benchmark.
 - **Ablation:** a logistic-regression estimator on text and BM25-score features, trained on the dev
   subset, evaluated on the held-out subset.
 
+## UML diagrams
+
+GitHub renders these Mermaid diagrams directly. They describe the implemented
+pipeline and routers in `src/`, including the exploratory v2 extension.
+
+### Class diagram
+
+`RetrievalPolicy` represents the shared `choose(question, docs)` interface;
+it is a conceptual interface, not a declared Python base class.
+
+```mermaid
+classDiagram
+    class AdaptiveRAG {
+        +run(q) dict
+    }
+    class BM25Retriever {
+        +rank(question, k) list
+    }
+    class Generator {
+        +answer(qid, question, docs) dict
+        +docs_in_window(question, docs) int
+    }
+    class RetrievalPolicy {
+        <<interface>>
+        +choose(question, docs) int
+    }
+    class FixedK {
+        +k
+        +choose(question, docs) int
+    }
+    class RuleRouter {
+        +k_simple
+        +k_complex
+        +choose(question, docs) int
+    }
+    class ScoreCutoffRouter {
+        +tau
+        +grid
+        +choose(question, docs) int
+    }
+    class HybridRouter {
+        +k_cap_comparison
+        +choose(question, docs) int
+    }
+    class ObservedV2Policy {
+        +threshold
+        +last_diagnostics
+        +choose(question, docs) int
+    }
+    AdaptiveRAG --> BM25Retriever : retrieves with
+    AdaptiveRAG --> Generator : generates with
+    AdaptiveRAG --> RetrievalPolicy : selects depth with
+    RetrievalPolicy <|.. FixedK
+    RetrievalPolicy <|.. RuleRouter
+    RetrievalPolicy <|.. ScoreCutoffRouter
+    RetrievalPolicy <|.. ObservedV2Policy
+    ScoreCutoffRouter <|-- HybridRouter
+    ObservedV2Policy --> ScoreCutoffRouter : wraps score or hybrid policy
+```
+
+### Question-answering sequence
+
+The default pipeline ranks up to eight documents before selecting k. Routing
+selects the context depth without rerunning retrieval.
+
+```mermaid
+sequenceDiagram
+    actor Caller as Demo or evaluation script
+    participant RAG as AdaptiveRAG
+    participant Retriever as BM25Retriever
+    participant Policy as Selected policy
+    participant Gen as Generator
+    participant Model as FLAN-T5-base
+    Caller->>RAG: run(q)
+    RAG->>Retriever: rank(question, kmax)
+    Retriever-->>RAG: Ranked documents with scores
+    RAG->>Policy: choose(question, ranked)
+    Policy-->>RAG: Selected k
+    Note over RAG: docs = ranked[:k]
+    RAG->>Gen: answer(qid, question, docs)
+    alt Answer exists in cache
+        Gen-->>RAG: Cached answer and metadata
+    else Cache miss
+        Note over Gen: Build and tokenize prompt (default cap: 512 tokens)
+        Gen->>Model: Generate with greedy decoding
+        Model-->>Gen: Output tokens
+        Note over Gen: Decode, record metadata and cache answer
+        Gen-->>RAG: Answer and generation metadata
+    end
+    RAG-->>Caller: Answer, k, titles and timing metadata
+```
+
+Live demos generate fresh answers; evaluation can reuse the persistent cache.
+
+### Router v2 activity diagram
+
+V1 uses text cues to choose k=2 or k=8. V2 uses relative BM25 scores with
+an optional comparison cap. This activity diagram describes v2 inference;
+its parameters are loaded from the frozen artifact rather than fitted live.
+
+```mermaid
+flowchart TD
+    Start([Question and ranked documents]) --> Check{Documents exist and top score is positive?}
+    Check -- No --> One[Set k = 1]
+    Check -- Yes --> Count[Count scores at least tau times the top score]
+    Count --> Grid[Choose largest allowed k no greater than max of 1 and count]
+    One --> Hybrid{Hybrid policy?}
+    Grid --> Hybrid
+    Hybrid -- Yes --> Compare{Comparison-like question?}
+    Compare -- Yes --> Cap[Cap k at k_cap_comparison]
+    Compare -- No --> Selected[Keep selected k]
+    Hybrid -- No --> Selected
+    Cap --> Live{Live diagnostics wrapper?}
+    Selected --> Live
+    Live -- Yes --> Warn[Record top scores and weak-evidence warning]
+    Live -- No --> Done([Return k])
+    Warn --> Done
+```
+
+Allowed v2 depths are **{1, 2, 3, 4, 5, 8}**. The live weak-evidence warning
+does not change k or suppress generation.
+
 ## Results (frozen v1; held-out subset, 500 questions)
 | System | F1 | EM | Prompt tokens | Retrieval recall |
 |---|---|---|---|---|
